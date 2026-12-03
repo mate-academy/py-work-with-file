@@ -7,9 +7,7 @@ def create_report(
 ) -> None:
     supply = 0
     buy = 0
-
-
-    with open(data_file_name, newline="", encoding="utf-8") as data_file:
+with open(data_file_name, newline="", encoding="utf-8") as data_file:
         for row in csv.reader(data_file):
             if not row:
                 continue
