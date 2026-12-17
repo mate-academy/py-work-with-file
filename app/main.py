@@ -9,7 +9,7 @@ def create_report(
     supply = 0
     buy = 0
 
-    with open(data_file_name, "r", newline="") as data_file:
+    with open(data_file_name, "r") as data_file:
         reader = csv.reader(data_file)
 
         for row in reader:
@@ -25,13 +25,11 @@ def create_report(
 
     result = supply - buy
 
-    with open(report_file_name, "w", newline="") as report_file:
+    with open(report_file_name, "w") as report_file:
         writer = csv.writer(report_file)
         writer.writerow([
-            "supply",
-            supply,
-            "buy",
-            buy,
-            "result",
-            result,
+            "supply", supply,
+            "buy", buy,
+            "result", result,
         ])
+
