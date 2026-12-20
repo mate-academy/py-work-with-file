@@ -1,22 +1,19 @@
-def create_report(data_file_name: str, report_file_name: str) -> None:
-    totals = {"supply": 0, "buy": 0}
+def create_report (data_file_name: str ,report_file_name: str) :
+    file_to_read = open(data_file_name, 'r')
+    file_to_write = open(report_file_name, 'w')
 
-    with open(data_file_name, "r", encoding="utf-8") as data_file:
-        for line in data_file:
-            line = line.strip()
-            if not line:
-                continue
+    temp_dict = {"supply":0,"buy":0}
 
-            operation, amount = line.split(",")
-            totals[operation] += int(amount)
+    for row in file_to_read.readlines():
+        type_of_op , amount_of_op = row.split(',')
+        amount_of_op = int(amount_of_op)
+        if type_of_op and amount_of_op:
+            temp_dict[type_of_op] += amount_of_op
 
-    result = totals["supply"] - totals["buy"]
-    with open(report_file_name, "w", encoding="utf-8") as report_file:
-        report_file.write(
-            f"supply,{totals['supply']}\n"
-            f"buy,{totals['buy']}\n"
-        )
+    temp_dict["result"] = temp_dict["supply"] - temp_dict["buy"]
 
+    for key, value in temp_dict.items():
+        file_to_write.write(f"{key},{value}\n")
 
-if __name__ == "__main__":
-    create_report("apples.csv", "apples_report.csv")
+    file_to_read.close()
+    file_to_write.close()
