@@ -15,7 +15,6 @@ def create_report(data_file_name: str, report_file_name: str) -> None:
         report_file.write(
             f"supply,{totals['supply']}\n"
             f"buy,{totals['buy']}\n"
-            f"result,{result}\n"
         )
 
 
