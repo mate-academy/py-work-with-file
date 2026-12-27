@@ -18,5 +18,5 @@ def create_report(data_file_name: str, report_file_name: str) -> None:
 
     with open(report_file_name, "w", encoding="utf-8") as report_file:
         report_file.write(
-            f"supply,{supply}\nbuy,{buy}\nresult,{result}"
+            f"supply,{supply}\nbuy,{buy}\nresult,{result}\n"
         )
