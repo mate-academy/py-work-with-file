@@ -1,6 +1,6 @@
 def create_report(data_file_name: str, report_file_name: str) -> None:
     report_info = {}
-    with ((open(data_file_name, "r") as data_file)):
+    with open(data_file_name, "r") as data_file:
         for line in data_file.readlines():
             # print(line)
             # print(line[1:line.find(",")])
